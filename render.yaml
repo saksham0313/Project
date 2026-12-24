@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     rootDir: Project
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --no-input && python manage.py bootstrap_admin
     startCommand: python manage.py migrate && gunicorn career_guidance.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
       - key: PYTHON_VERSION
