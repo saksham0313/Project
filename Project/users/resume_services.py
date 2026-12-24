@@ -806,7 +806,10 @@ RESUME TEXT:
                 return combined, "ai"
     except Exception:
         pass
-    return fallback, "local-fallback"
+    # If no provider is configured, this is the normal offline mode rather
+    # than an error fallback. Keep the source label consistent with the other
+    # local generators and with the UI/API contract.
+    return fallback, "local"
 
 
 def local_evaluate_answer(question: dict[str, Any], answer: str) -> dict[str, Any]:
